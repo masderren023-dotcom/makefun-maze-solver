@@ -10,11 +10,13 @@ def solve(rows):
     if start < 0 or goal < 0:
         return -1
     seen = bytearray(h * w)
+    wall = 35
     seen[start] = 1
     frontier = [start]
     dist = 0
     while frontier:
         nxt = []
+        append = nxt.append
         for cell in frontier:
             if cell == goal:
                 return dist
@@ -23,22 +25,22 @@ def solve(rows):
                 nb = cell - 1
                 if not seen[nb] and grid[nb] != 35:
                     seen[nb] = 1
-                    nxt.append(nb)
+                    append(nb)
             if c + 1 < w:
                 nb = cell + 1
                 if not seen[nb] and grid[nb] != 35:
                     seen[nb] = 1
-                    nxt.append(nb)
+                    append(nb)
             if r > 0:
                 nb = cell - w
                 if not seen[nb] and grid[nb] != 35:
                     seen[nb] = 1
-                    nxt.append(nb)
+                    append(nb)
             if r + 1 < h:
                 nb = cell + w
                 if not seen[nb] and grid[nb] != 35:
                     seen[nb] = 1
-                    nxt.append(nb)
+                    append(nb)
         frontier = nxt
         dist += 1
     return -1
